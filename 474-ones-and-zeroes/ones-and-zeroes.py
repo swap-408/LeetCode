@@ -1,24 +1,13 @@
 class Solution:
     def findMaxForm(self, strs: list[str], m: int, n: int) -> int:
-        arr = []
-        for i in strs:
-            c = 0
-            for j in i:
-                if j=='1': c+=1
-            arr.append([len(i)-c,c])
-        res =0
-        @cache
-        def solve(i,a,b,e):
-            nonlocal res
-            if a>m or b>n: return
-            res = max(res,e)
-            if i==len(strs):
-                return
+        dp = [[0]*(n+1) for _ in range(m+1)]
+        for s in strs:
+            o = 0
             
-            
-            take = solve(i+1,a+arr[i][0],b+arr[i][1],e+1)
-            nottake = solve(i+1,a,b,e)
-            return
-        
-        solve(0,0,0,0)
-        return res
+            for j in s:
+                if j=='1': o +=1 
+            z = len(s)-o
+            for i in range(m,z-1,-1):
+                for j in range(n,o-1,-1):
+                    dp[i][j] = max(dp[i][j],dp[i-z][j-o]+1)
+        return dp[m][n]
