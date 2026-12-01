@@ -5,15 +5,13 @@ class Solution:
         left = -1
         for i in range(len(word)):
             c = word[i]
-            if c in v:
-                v[c] = i
-            else:
-                v = {'a':-1,'e':-1,'i':-1,'o':-1,'u':-1}
+            if c not in v:
                 left = i
                 continue
+            v[c] = i
+            
             m = min(v.values())
-            if m==-1: continue
-            res += (m-left)
+            res += max(0,m-left)
 
         return res
             
