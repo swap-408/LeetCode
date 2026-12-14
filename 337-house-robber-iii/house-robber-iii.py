@@ -6,21 +6,16 @@
 #         self.right = right
 class Solution:
     def rob(self, root: TreeNode | None) -> int:
-        @cache
-        def dp(root,take):
-            if not root: return 0
-            money = 0
-            leftno = dp(root.left,0)
-            rightno = dp(root.right,0)
-            money = leftno +rightno
-            if take == 0:
-                leftyes = dp(root.left,1)
-                rightyes = dp(root.right,1)
-                
-                money = max(money,root.val+leftyes+rightyes)
+        def dp(root):
+            if not root: return [0,0]
+            left = dp(root.left)
+            right = dp(root.right)
 
-            return money
-        return dp(root,0)
+            notRob = max(left[0],left[1])+max(right[0],right[1])
+            rob = root.val + left[0]+right[0]
+
+            return [notRob,rob]
+        return max(dp(root))
 
 
 
