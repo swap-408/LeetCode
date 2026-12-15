@@ -1,19 +1,23 @@
-class Solution:
-    def findMaximizedCapital(self, k: int, w: int, profits: list[int], capital: list[int]) -> int:
+import heapq
 
-        capitalhp = list(zip(capital,profits))
-        profithp = []
-        heapq.heapify(capitalhp)
-        while k>0:
-            while capitalhp and capitalhp[0][0]<=w:
-                curr = heapq.heappop(capitalhp)
-                heapq.heappush(profithp,(-curr[1],curr[0]))
-            if profithp:
-                w -= profithp[0][0]
-                heapq.heappop(profithp)
-            else:
+class Solution:
+    def findMaximizedCapital(self, k, w, profits, capital):
+        capitalHeap = list(zip(capital, profits))
+        heapq.heapify(capitalHeap)
+
+        profitHeap = []
+
+        for _ in range(k):
+
+            # Move all affordable projects
+            while capitalHeap and capitalHeap[0][0] <= w:
+                c, p = heapq.heappop(capitalHeap)
+                heapq.heappush(profitHeap, -p)
+
+            if not profitHeap:
                 break
-            k -= 1
+
+            # Choose the most profitable affordable project
+            w -= heapq.heappop(profitHeap)
 
         return w
-            
